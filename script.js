@@ -10,6 +10,7 @@ const operatorElements = document.querySelectorAll(".operator");
 let operand1 = "";
 let operand2 = "";
 let operator = "";
+let operatorPressed = false;
 
 // operator array for logic purposes
 let operations = ["+", "-", "*", "/"];
@@ -40,7 +41,14 @@ const divide = (op1, op2) => {
 // implement event listeners for digit buttons
 numKeys.forEach(button => {  
     button.addEventListener("click", (button) => {
+        if (operatorPressed) {    
             displayValue.textContent += button.target.textContent;
+            operand2 += button.target.textContent;
+        } else {
+            displayValue.textContent += button.target.textContent;
+            operand1 += button.target.textContent;
+        }
+
     });
 })  
 
@@ -48,12 +56,15 @@ numKeys.forEach(button => {
 // implement operator event listeners
 operatorElements.forEach(button => {
     button.addEventListener("click", (button) => {
-        displayValue.textContent += button.target.textContent;
+        operator = button.target.textContent;
+        operatorPressed = true;
+        displayValue.textContent = "";
     });
 })
 
 allClear.addEventListener("click", () => {
     displayValue.textContent = "";
+    operatorPressed = false;
 });
 
 del.addEventListener("click", () => {
