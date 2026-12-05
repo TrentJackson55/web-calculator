@@ -29,9 +29,16 @@ const divide = (op1, op2) => {
     }
 };
 
+// define functions that update variables
+// 1. display and store op1
+// 2. store operator on press
+// 3. display and store op2
+// 4. equals pressed, run operate function print result
+
+
+
 // implement event listeners for digit buttons
-numKeys.forEach(button => {
-  
+numKeys.forEach(button => {  
     button.addEventListener("click", (button) => {
             displayValue.textContent += button.target.textContent;
     });
@@ -40,17 +47,21 @@ numKeys.forEach(button => {
 
 // implement operator event listeners
 operatorElements.forEach(button => {
-
     button.addEventListener("click", (button) => {
         displayValue.textContent += button.target.textContent;
     });
 })
 
-allClear.addEventListener("click", (button) => {
+allClear.addEventListener("click", () => {
     displayValue.textContent = "";
 });
 
-del.addEventListener("click", (button) => {
+del.addEventListener("click", () => {
     let currentLength = displayValue.textContent.length;
     displayValue.textContent = displayValue.textContent.slice(0, currentLength - 1);
+});
+
+equals.addEventListener("click", () => {
+        let result = operate(operator, operand1, operand2);
+        displayValue.textContent = result;
 });
