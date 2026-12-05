@@ -43,6 +43,13 @@ numKeys.forEach(button => {
     });  
 })
 
+operatorElements.forEach(button => {
+
+    button.addEventListener("click", (button) => {
+        displayValue.textContent += button.target.textContent;
+    });
+})
+
 allClear.addEventListener("click", (button) => {
     displayValue.textContent = "";
 })
