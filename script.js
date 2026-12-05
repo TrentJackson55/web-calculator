@@ -33,16 +33,12 @@ const divide = (op1, op2) => {
 numKeys.forEach(button => {
   
     button.addEventListener("click", (button) => {
-        
-        if (displayValue.textContent.includes(operations.some)) {
             displayValue.textContent += button.target.textContent;
-        } else {
-            // append key text content to display field
-            displayValue.textContent += button.target.textContent;
-        }
-    });  
-})
+    });
+})  
 
+
+// implement operator event listeners
 operatorElements.forEach(button => {
 
     button.addEventListener("click", (button) => {
@@ -52,4 +48,9 @@ operatorElements.forEach(button => {
 
 allClear.addEventListener("click", (button) => {
     displayValue.textContent = "";
-})
+});
+
+del.addEventListener("click", (button) => {
+    let currentLength = displayValue.textContent.length;
+    displayValue.textContent = displayValue.textContent.slice(0, currentLength - 1);
+});
