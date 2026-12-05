@@ -18,11 +18,13 @@ button {
 #display {
     font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
     color: black;
+    font-size: 24px;
     background-color: #A7dbd8;
-    padding: 20px 0px 20px 30px;
+    padding: 20px 0px 30px 30px;
     border-style: double;
     border-radius: 2px;
     border-color: black;
+    height: 55px;
 }
 
 #button-field {
