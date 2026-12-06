@@ -85,16 +85,7 @@ operatorElements.forEach(button => {
     });
 })
 
-allClear.addEventListener("click", () => {
-    displayValue.textContent = "";
-    operatorPressed = false;
-    resultShowing = false;
-    operand1 = "";
-    operand2 = "";
-    operator = "";
-    result = 0;
-
-});
+allClear.addEventListener("click", clear);
 
 del.addEventListener("click", () => {
     let currentLength = displayValue.textContent.length;
