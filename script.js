@@ -11,11 +11,25 @@ let operand1 = "";
 let operand2 = "";
 let operator = "";
 let operatorPressed = false;
+let resultShowing = false;
+let result = 0;
 
 // operator array for logic purposes
-let operations = ["+", "-", "*", "/"];
-const operate = (operator, op1, op2) => {
-    return operator(op1, op2);
+//let operations = ["+", "-", "*", "/"];
+const operate = (operation, op1, op2) => {
+    op1 = +op1;
+    op2 = +op2;
+    
+    switch (operation) {
+        case "+":
+            return add(op1, op2);
+        case "-":
+            return subtract(op1, op2);
+        case "*":
+            return multiply(op1, op2);
+        case "/":
+            return divide(op1, op2);
+    }
 }
 
 // define arithmetic functions
@@ -30,10 +44,19 @@ const divide = (op1, op2) => {
     }
 };
 
+const clear = () => {
+    displayValue.textContent = "";
+    operatorPressed = false;
+    resultShowing = false;
+    operand1 = "";
+    operand2 = "";
+    operator = "";
+}
+
 // define functions that update variables
-// 1. display and store op1
-// 2. store operator on press
-// 3. display and store op2
+// 1. display and store op1 x
+// 2. store operator on press x
+// 3. display and store op2 x
 // 4. equals pressed, run operate function print result
 
 
@@ -41,6 +64,7 @@ const divide = (op1, op2) => {
 // implement event listeners for digit buttons
 numKeys.forEach(button => {  
     button.addEventListener("click", (button) => {
+
         if (operatorPressed) {    
             displayValue.textContent += button.target.textContent;
             operand2 += button.target.textContent;
@@ -51,7 +75,6 @@ numKeys.forEach(button => {
 
     });
 })  
-
 
 // implement operator event listeners
 operatorElements.forEach(button => {
@@ -65,6 +88,12 @@ operatorElements.forEach(button => {
 allClear.addEventListener("click", () => {
     displayValue.textContent = "";
     operatorPressed = false;
+    resultShowing = false;
+    operand1 = "";
+    operand2 = "";
+    operator = "";
+    result = 0;
+
 });
 
 del.addEventListener("click", () => {
@@ -73,6 +102,7 @@ del.addEventListener("click", () => {
 });
 
 equals.addEventListener("click", () => {
-        let result = operate(operator, operand1, operand2);
-        displayValue.textContent = result;
+    result = operate(operator, operand1, operand2);
+    displayValue.textContent = result;
+    resultShowing = true;
 });
